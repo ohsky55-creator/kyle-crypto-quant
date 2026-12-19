@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Kyle Crypto Quant｜Perfect Retest</title>
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{--bg:#080d16;--panel:#101a29;--panel2:#142033;--line:#26364c;--muted:#91a4bd;--text:#e8eef7;--red:#f05b63;--yellow:#f2c14e;--teal:#36c7b0;--blue:#64a7ff;--green:#35c77a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14243a 0,#080d16 55%);color:var(--text);font:14px/1.5 Inter,"Noto Sans TC",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080d16ed;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-size:18px;font-weight:900;letter-spacing:.4px}.brand span{color:var(--yellow)}.sub,.small{color:var(--muted);font-size:11px}.status{display:flex;align-items:center;gap:7px}.led{width:8px;height:8px;border-radius:50%;background:var(--yellow)}.led.ok{background:var(--green);box-shadow:0 0 10px var(--green)}.led.bad{background:var(--red)}
+.wrap{max-width:1500px;margin:auto;padding:14px}.toolbar,.cards,.grid{display:grid;gap:10px}.toolbar{grid-template-columns:repeat(6,minmax(110px,1fr));margin-bottom:12px}.control,.card,.panel{background:linear-gradient(145deg,var(--panel),#0e1725);border:1px solid var(--line);border-radius:13px}.control{padding:9px 11px}.control label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}select,button{font:inherit;color:var(--text)}select{width:100%;background:var(--panel2);border:1px solid #344760;border-radius:8px;padding:8px}button{border:0;border-radius:8px;padding:9px 13px;background:var(--yellow);color:#17130a;font-weight:850;cursor:pointer}button.secondary{background:#23334a;color:var(--text);border:1px solid #354862}
+.cards{grid-template-columns:repeat(6,1fr);margin-bottom:12px}.card{padding:11px 13px;min-height:78px}.k{font-size:11px;color:var(--muted)}.v{font-size:19px;font-weight:850;margin-top:4px}.red{color:var(--red)}.yellow{color:var(--yellow)}.teal{color:var(--teal)}.green{color:var(--green)}
+.grid{grid-template-columns:minmax(0,2.1fr) minmax(285px,.9fr);align-items:start}.panel{padding:13px;margin-bottom:12px;min-width:0}.panel h3{font-size:14px;margin:0 0 10px}.chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.legend{display:flex;gap:11px;flex-wrap:wrap;color:var(--muted);font-size:11px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.chart{height:420px;width:100%}.subchart{height:105px;width:100%}.signal{padding:12px;background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:9px;margin:8px 0}.signal.long{border-left-color:var(--red)}.signal.short{border-left-color:var(--teal)}.signal.wait{border-left-color:var(--yellow)}.signal-title{font-size:18px;font-weight:900}.side-stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini,.metric{background:var(--panel2);border-radius:8px;padding:9px}.mini b,.metric strong{display:block;font-size:15px;margin-top:3px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{color:var(--muted)}.pill{background:#26364c;border-radius:20px;padding:3px 8px;color:#c7d7eb;font-size:11px}.footer{color:var(--muted);font-size:11px;padding:6px 2px 24px}.notice{border:1px solid #715d2b;background:#332a16;color:#f8dfa0;padding:10px 12px;border-radius:9px;margin-bottom:12px}.muted{color:var(--muted)}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:600px){header{padding:11px 12px}.brand{font-size:15px}.sub{font-size:9px}.wrap{padding:8px}.toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.control{padding:8px}.control label{font-size:10px}select{font-size:13px;padding:8px 5px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.card{padding:9px;min-height:72px}.v{font-size:17px}.panel{padding:10px;margin-bottom:9px}.chart{height:310px}.subchart{height:90px}.metrics{grid-template-columns:repeat(2,1fr)}.side-stat{gap:6px}.mini{padding:8px}.mini b{font-size:13px}.signal-title{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">KYLE <span>CRYPTO QUANT</span></div><div class="sub">BINANCE USDⓈ-M FUTURES · PERFECT RETEST · PUBLIC DATA ONLY</div></div>
+ <div class="status"><span id="led" class="led"></span><span id="connection" class="small">準備連線</span></div>
+</header>
+<div class="wrap">
+ <div class="notice">研究工具｜只讀取 Binance 公開行情，不會連接 API Key、不會下單。訊號與歷史勝率不代表未來績效。</div>
+ <div class="toolbar">
+  <div class="control"><label>交易對</label><select id="symbol"><option>BTCUSDT</option><option>ETHUSDT</option></select></div>
+  <div class="control"><label>圖表週期</label><select id="interval"><option>5m</option><option selected>15m</option><option>1h</option><option>4h</option><option>1d</option></select></div>
+  <div class="control"><label>歷史 K 線</label><select id="limit"><option value="300">300 根</option><option value="500" selected>500 根</option><option value="1000">1000 根</option></select></div>
+  <div class="control"><label>趨勢帶 ATR 倍數</label><select id="mult"><option value="2">2.0 敏感</option><option value="2.5" selected>2.5 平衡</option><option value="3">3.0 保守</option><option value="3.5">3.5 慢速</option></select></div>
+  <div class="control"><label>更新頻率</label><select id="refresh"><option value="3" selected>價格每 3 秒</option><option value="5">價格每 5 秒</option><option value="10">價格每 10 秒</option></select></div>
+  <div class="control" style="display:flex;align-items:end"><button id="load" style="width:100%">更新行情</button></div>
+ </div>
+ <div class="cards">
+  <div class="card"><div class="k">最新標記價格</div><div class="v" id="price">—</div><div class="small" id="change">等待資料</div></div>
+  <div class="card"><div class="k">圖表趨勢</div><div class="v" id="trend">—</div><div class="small" id="trendDetail">Supertrend</div></div>
+  <div class="card"><div class="k">RSI (14)</div><div class="v" id="rsi">—</div><div class="small" id="rsiNote">—</div></div>
+  <div class="card"><div class="k">MACD Histogram</div><div class="v" id="macd">—</div><div class="small" id="macdNote">—</div></div>
+  <div class="card"><div class="k">ADX (14)</div><div class="v" id="adx">—</div><div class="small" id="adxNote">趨勢強度</div></div>
+  <div class="card"><div class="k">Funding Rate</div><div class="v" id="funding">—</div><div class="small" id="fundingNote">—</div></div>
+ </div>
+ <div class="grid">
+  <main>
+   <section class="panel">
+    <div class="chart-head"><h3>價格走勢・趨勢帶・完美回踩訊號</h3><div class="legend"><span><i class="dot" style="background:var(--red)"></i>多頭</span><span><i class="dot" style="background:var(--yellow)"></i>多頭初期</span><span><i class="dot" style="background:var(--teal)"></i>空頭</span><span class="pill" id="chartMeta">—</span></div></div>
+    <div id="priceChart" class="chart"></div>
+    <div class="small">🔺 紅色向上三角＝完美回踩 LONG；🔻 藍綠色向下三角＝完美回踩 SHORT。訊號以已收盤 K 線計算，避免未收盤時反覆閃爍。</div>
+   </section>
+   <section class="panel"><h3>MACD Histogram</h3><div id="macdChart" class="subchart"></div></section>
+   <section class="panel"><h3>RSI (14)</h3><div id="rsiChart" class="subchart"></div></section>
+   <section class="panel">
+    <div class="chart-head"><h3>完美回踩策略回測｜2R 固定止盈</h3><button id="backtest" class="secondary">重新回測</button></div>
+    <div class="metrics" id="backtestMetrics">
+     <div class="metric"><span class="k">歷史勝率</span><strong>—</strong></div><div class="metric"><span class="k">淨報酬</span><strong>—</strong></div><div class="metric"><span class="k">交易筆數</span><strong>—</strong></div><div class="metric"><span class="k">最大回撤</span><strong>—</strong></div>
+    </div>
+    <div class="small" style="margin-top:9px">回測採用下一根 K 線開盤進場、停損設於回踩極值外加 0.15 ATR、止盈 2R；同根 K 線同時碰到停損與止盈時，保守判定停損先發生。已扣估算手續費及滑價。歷史樣本不保證未來勝率。</div>
+    <div class="table-wrap" style="margin-top:9px"><table><thead><tr><th>時間</th><th>方向</th><th>進場</th><th>出場</th><th>結果</th><th>R</th></tr></thead><tbody id="trades"><tr><td colspan="6" class="muted">等待回測</td></tr></tbody></table></div>
+   </section>
+  </main>
+  <aside>
+   <section class="panel">
+    <h3>PERFECT RETEST SCANNER</h3>
+    <div class="small">平衡型策略｜15m + 1h 多週期確認</div>
+    <div id="signalBox" class="signal wait"><div class="signal-title">等待訊號</div><div class="small">讀取行情後判斷</div></div>
+    <div class="side-stat">
+     <div class="mini"><span class="k">觀察進場價</span><b id="entry">—</b></div>
+     <div class="mini"><span class="k">ATR 停損</span><b id="stop">—</b></div>
+     <div class="mini"><span class="k">2R 止盈</span><b id="tp">—</b></div>
+     <div class="mini"><span class="k">風險報酬比</span><b id="rr">1 : 2.00</b></div>
+     <div class="mini"><span class="k">15m 趨勢</span><b id="mtf15">—</b></div>
+     <div class="mini"><span class="k">1h 趨勢</span><b id="mtf1h">—</b></div>
+    </div>
+    <div style="margin-top:10px"><div class="k">技術條件評分（不是勝率）</div><div class="v" id="score">—</div><div class="small" id="scoreNote">—</div></div>
+   </section>
+   <section class="panel"><h3>合約市場數據</h3><div class="side-stat">
+    <div class="mini"><span class="k">Open Interest</span><b id="oi">—</b></div><div class="mini"><span class="k">OI 名目價值估算</span><b id="oiValue">—</b></div>
+    <div class="mini"><span class="k">OI 變化（歷史端點）</span><b id="oiChange">—</b></div><div class="mini"><span class="k">標記價格</span><b id="mark">—</b></div>
+   </div><div class="small" style="margin-top:8px">價格每 3 秒輪詢；K 線與技術訊號約每 15 秒更新；Funding/OI 約每 30 秒更新，實際仍受 Binance API 與網路限制。</div></section>
+   <section class="panel"><h3>指標狀態總覽</h3><div id="indicatorSummary" class="signal wait">等待資料</div><div class="table-wrap"><table><tbody id="indicatorRows"><tr><td>EMA 20 / 50 / 200</td><td>—</td></tr></tbody></table></div></section>
+   <section class="panel"><h3>訊號規則</h3><div class="small">
+    <b class="red">LONG：</b>15m、1h 趨勢同為多頭；價格回踩 Supertrend 趨勢帶附近後收復；RSI &gt; 50、MACD 動能為正且改善、ADX ≥ 18，並有反彈 K 線確認。<br><br>
+    <b class="teal">SHORT：</b>15m、1h 趨勢同為空頭；價格反彈回踩趨勢帶附近後轉弱；RSI &lt; 50、MACD 動能為負且轉弱、ADX ≥ 18，並有轉弱 K 線確認。<br><br>
+    同方向訊號設冷卻間隔，避免連續重複標示。這些是可回測的規則，不是「完美」或保證獲利的預測。
+   </div></section>
+  </aside>
+ </div>
+ <div class="footer">資料來源：Binance USDⓈ-M Futures 公開 REST API。此工具僅供研究與教育用途，不提供投資建議、不連接下單、不保證獲利。請勿只依單一訊號交易。</div>
+</div>
+<script>
+'use strict';
+const API='https://fapi.binance.com';
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(Number(n))?Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const compact=n=>Number.isFinite(Number(n))?Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2}).format(Number(n)):'—';
+const intervalMs={'5m':300000,'15m':900000,'1h':3600000,'4h':14400000,'1d':86400000};
+let chart,macdChart,rsiChart,candleSeries,bandSeries,macdSeries,rsiSeries,closedBars=[],calcBars=[],mtf15=[],mtf1h=[],signalList=[],refreshTimer=null,dataTimer=null,marketTimer=null,busy=false,lastMarket={};
+async function api(path,params={}){const u=new URL(API+path);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(path+' HTTP '+r.status);return r.json()}
+function ema(a,p){const o=Array(a.length).fill(null),k=2/(p+1);let s=null;for(let i=0;i<a.length;i++){if(!Number.isFinite(a[i]))continue;s=s===null?a[i]:a[i]*k+s*(1-k);o[i]=s}return o}
+function atr(c,p=10){const tr=c.map((x,i)=>i?Math.max(x.high-x.low,Math.abs(x.high-c[i-1].close),Math.abs(x.low-c[i-1].close)):x.high-x.low),o=Array(c.length).fill(null);let s=0;for(let i=0;i<tr.length;i++){if(i<p){s+=tr[i];if(i===p-1)o[i]=s/p}else o[i]=(o[i-1]*(p-1)+tr[i])/p}return o}
+function rsi(c,p=14){const o=Array(c.length).fill(null);let g=0,l=0;for(let i=1;i<c.length;i++){const d=c[i].close-c[i-1].close;if(i<=p){g+=Math.max(d,0);l+=Math.max(-d,0);if(i===p)o[i]=l===0?100:100-100/(1+g/l)}else{g=(g*(p-1)+Math.max(d,0))/p;l=(l*(p-1)+Math.max(-d,0))/p;o[i]=l===0?100:100-100/(1+g/l)}}return o}
+function adx(c,p=14){const tr=[],pd=[],md=[];for(let i=0;i<c.length;i++){if(!i){tr.push(c[i].high-c[i].low);pd.push(0);md.push(0);continue}const up=c[i].high-c[i-1].high,dn=c[i-1].low-c[i].low;tr.push(Math.max(c[i].high-c[i].low,Math.abs(c[i].high-c[i-1].close),Math.abs(c[i].low-c[i-1].close)));pd.push(up>dn&&up>0?up:0);md.push(dn>up&&dn>0?dn:0)}
+ const sm=a=>{const o=Array(a.length).fill(null);let s=0;for(let i=0;i<a.length;i++){if(i<p){s+=a[i];if(i===p-1)o[i]=s}else o[i]=o[i-1]-o[i-1]/p+a[i]}return o};
+ const t=sm(tr),pdm=sm(pd),mdm=sm(md),dx=Array(c.length).fill(null);for(let i=p-1;i<c.length;i++){const pdi=100*pdm[i]/(t[i]||1),mdi=100*mdm[i]/(t[i]||1);dx[i]=100*Math.abs(pdi-mdi)/(pdi+mdi||1)}
+ const out=Array(c.length).fill(null);let s=0;for(let i=0;i<dx.length;i++){if(dx[i]==null)continue;if(i<2*p-1){s+=dx[i];if(i===2*p-2)out[i]=s/p}else out[i]=(out[i-1]*(p-1)+dx[i])/p}return out}
+function macd(c){const close=c.map(x=>x.close),a=ema(close,12),b=ema(close,26),m=a.map((v,i)=>v-b[i]),s=ema(m,9);return {line:m,signal:s,hist:m.map((v,i)=>v-s[i])}}
+function supertrend(c,mult){const a=atr(c),up=[],dn=[],dir=Array(c.length).fill(1),line=Array(c.length).fill(null);for(let i=0;i<c.length;i++){const mid=(c[i].high+c[i].low)/2,bu=mid+mult*(a[i]||0),bd=mid-mult*(a[i]||0);up[i]=i===0?bu:(bu<up[i-1]||c[i-1].close>up[i-1]?bu:up[i-1]);dn[i]=i===0?bd:(bd>dn[i-1]||c[i-1].close<dn[i-1]?bd:dn[i-1]);if(i){dir[i]=dir[i-1];if(dir[i-1]===1&&c[i].close<dn[i])dir[i]=-1;else if(dir[i-1]===-1&&c[i].close>up[i])dir[i]=1}line[i]=dir[i]===1?dn[i]:up[i]}return {atr:a,dir,line,upper:up,lower:dn}}
+function calculate(c,mult){const st=supertrend(c,mult),rs=rsi(c),mc=macd(c),ax=adx(c),cl=c.map(x=>x.close),e20=ema(cl,20),e50=ema(cl,50),e200=ema(cl,200);return c.map((x,i)=>({...x,atr:st.atr[i],trend:st.dir[i],band:st.line[i],rsi:rs[i],macd:mc.line[i],macdSignal:mc.signal[i],hist:mc.hist[i],adx:ax[i],ema20:e20[i],ema50:e50[i],ema200:e200[i]}))}
+function trendAt(arr,closeTime){let lo=0,hi=arr.length-1,best=null;while(lo<=hi){const mid=(lo+hi)>>1;if(arr[mid].closeTime<=closeTime){best=arr[mid];lo=mid+1}else hi=mid-1}return best}
+function makeSignals(bars,tf15,tf1h,chartInterval){const out=[],minGap=5;let lastSide=0,lastIdx=-999;for(let i=35;i<bars.length;i++){const x=bars[i],p=bars[i-1];if(!x.atr||!x.rsi||!x.adx||!Number.isFinite(x.hist)||!p)continue;const t15=trendAt(tf15,x.closeTime),t1h=trendAt(tf1h,x.closeTime);if(!t15||!t1h)continue;let side=0,reason=[];
+ const mtfLong=t15.trend===1&&t1h.trend===1,mtfShort=t15.trend===-1&&t1h.trend===-1;
+ const nearLong=x.low<=x.band+x.atr*.35&&x.low>=x.band-x.atr*.55&&x.close>x.band;
+ const nearShort=x.high>=x.band-x.atr*.65&&x.high<=x.band+.35*x.atr&&x.close<x.band;
+ const long=mtfLong&&x.trend===1&&nearLong&&x.close>x.open&&x.close>p.close&&x.rsi>50&&x.hist>0&&x.hist>=p.hist&&x.adx>=18;
+ const short=mtfShort&&x.trend===-1&&nearShort&&x.close<x.open&&x.close<p.close&&x.rsi<50&&x.hist<0&&x.hist<=p.hist&&x.adx>=18;
+ if(long)side=1;else if(short)side=-1;
+ if(side&&side===lastSide&&i-lastIdx<minGap)side=0;
+ if(side){const stop=side===1?x.low-.15*x.atr:x.high+.15*x.atr,entry=x.close,risk=Math.abs(entry-stop),tp=entry+side*2*risk;out.push({index:i,time:x.time,closeTime:x.closeTime,side,entry,stop,tp,risk,score:scoreSignal(x,side,t15,t1h),bar:x});lastSide=side;lastIdx=i}
+ }return out}
+function scoreSignal(x,side,t15,t1h){let s=0;if(x.trend===side)s+=20;if(t15.trend===side)s+=15;if(t1h.trend===side)s+=15;if(side===1?x.rsi>50:x.rsi<50)s+=10;if(side===1?x.hist>0:x.hist<0)s+=10;if(x.adx>=25)s+=15;else if(x.adx>=18)s+=8;if(side===1?x.close>x.open:x.close<x.open)s+=10;if(x.volume>0)s+=5;return Math.min(100,s)}
+function initCharts(){if(chart)return;const base={layout:{background:{color:'#101a29'},textColor:'#91a4bd'},grid:{vertLines:{color:'#1c2a3d'},horzLines:{color:'#1c2a3d'}},rightPriceScale:{borderColor:'#2a3a51'},timeScale:{borderColor:'#2a3a51',timeVisible:true},crosshair:{mode:0}};chart=LightweightCharts.createChart($('priceChart'),{...base,width:$('priceChart').clientWidth,height:420});candleSeries=chart.addCandlestickSeries({upColor:'#f05b63',downColor:'#36c7b0',borderUpColor:'#f05b63',borderDownColor:'#36c7b0',wickUpColor:'#f05b63',wickDownColor:'#36c7b0'});bandSeries=chart.addLineSeries({lineWidth:2,lineType:2,priceLineVisible:false,lastValueVisible:false});macdChart=LightweightCharts.createChart($('macdChart'),{...base,width:$('macdChart').clientWidth,height:105,rightPriceScale:{visible:false},timeScale:{visible:false}});macdSeries=macdChart.addHistogramSeries({priceLineVisible:false,lastValueVisible:false});rsiChart=LightweightCharts.createChart($('rsiChart'),{...base,width:$('rsiChart').clientWidth,height:105,rightPriceScale:{visible:false},timeScale:{visible:false}});rsiSeries=rsiChart.addLineSeries({color:'#64a7ff',lineWidth:2,priceLineVisible:false});rsiSeries.createPriceLine({price:70,color:'#f05b63',lineStyle:2,lineWidth:1,axisLabelVisible:false});rsiSeries.createPriceLine({price:30,color:'#36c7b0',lineStyle:2,lineWidth:1,axisLabelVisible:false});if(window.ResizeObserver)new ResizeObserver(()=>{chart.applyOptions({width:$('priceChart').clientWidth});macdChart.applyOptions({width:$('macdChart').clientWidth});rsiChart.applyOptions({width:$('rsiChart').clientWidth})}).observe($('priceChart'))}
+function render(){initCharts();const d=calcBars;const t=d.map(x=>({time:Math.floor(x.time/1000),open:x.open,high:x.high,low:x.low,close:x.close}));candleSeries.setData(t);bandSeries.setData(d.filter(x=>Number.isFinite(x.band)).map(x=>({time:Math.floor(x.time/1000),value:x.band,color:x.trend===-1?'#36c7b0':(x.rsi>55?'#f05b63':'#f2c14e')})));macdSeries.setData(d.filter(x=>Number.isFinite(x.hist)).map(x=>({time:Math.floor(x.time/1000),value:x.hist,color:x.hist>=0?'#f05b63':'#36c7b0'})));rsiSeries.setData(d.filter(x=>Number.isFinite(x.rsi)).map(x=>({time:Math.floor(x.time/1000),value:x.rsi})));const marks=signalList.map(s=>({time:Math.floor(s.time/1000),position:s.side===1?'belowBar':'aboveBar',color:s.side===1?'#f05b63':'#36c7b0',shape:s.side===1?'arrowUp':'arrowDown',text:s.side===1?'PERFECT LONG':'PERFECT SHORT'}));candleSeries.setMarkers(marks);chart.timeScale().fitContent();macdChart.timeScale().fitContent();rsiChart.timeScale().fitContent()}
+function text(id,v){$(id).textContent=v}
+function updateScanner(){const x=calcBars.at(-1),p=calcBars.at(-2),t15=trendAt(mtf15,Date.now()),t1h=trendAt(mtf1h,Date.now());if(!x)return;
+ text('trend',x.trend===1?'多頭':'空頭');$('trend').className='v '+(x.trend===1?'red':'teal');text('trendDetail',`趨勢帶 ${fmt(x.band)} · EMA20 ${x.close>x.ema20?'上方':'下方'}`);text('rsi',fmt(x.rsi,1));text('rsiNote',x.rsi>70?'偏熱':x.rsi<30?'偏冷':'中性');text('macd',fmt(x.hist,3));text('macdNote',x.hist>=0?'正動能':'負動能');text('adx',fmt(x.adx,1));text('adxNote',x.adx>=25?'趨勢較強':x.adx>=18?'達到策略門檻':'趨勢偏弱');text('mtf15',t15?(t15.trend===1?'多頭':'空頭'):'資料不足');text('mtf1h',t1h?(t1h.trend===1?'多頭':'空頭'):'資料不足');
+ const latest=signalList.at(-1),fresh=latest&&Date.now()-latest.closeTime<intervalMs[$('interval').value]*4;let box=$('signalBox');
+ if(fresh){const side=latest.side,dir=side===1?'LONG':'SHORT';box.className='signal '+(side===1?'long':'short');box.innerHTML=`<div class="signal-title ${side===1?'red':'teal'}">${side===1?'🔺 PERFECT LONG':'🔻 PERFECT SHORT'}</div><b>${dir}｜完美回踩已確認</b><div class="small">15m + 1h 同方向 · 已收盤 K 線確認 · 技術評分 ${latest.score}/100</div>`;text('entry',fmt(latest.entry));text('stop',fmt(latest.stop));text('tp',fmt(latest.tp));text('score',latest.score+'/100');text('scoreNote','技術條件評分，不是預測勝率');}
+ else{box.className='signal wait';box.innerHTML='<div class="signal-title yellow">WAIT｜等待完美回踩</div><div class="small">目前沒有符合全部條件的新訊號。請等待 15m 與 1h 同方向，並等回踩 K 線收盤確認。</div>';text('entry','—');text('stop','—');text('tp','—');text('score','—');text('scoreNote','未達成完整訊號條件');}
+ const summary=$('indicatorSummary');summary.className='signal '+(x.trend===1?'long':'short');summary.innerHTML=`<b>${x.trend===1?'多方結構':'空方結構'}</b> · ADX ${fmt(x.adx,1)} · RSI ${fmt(x.rsi,1)}<br><span class="small">MACD ${x.hist>=0?'正動能':'負動能'}；15m/1h ${t15&&t1h&&t15.trend===t1h.trend?'同向':'不同向或資料不足'}</span>`;
+ $('indicatorRows').innerHTML=`<tr><td>EMA 20</td><td>${fmt(x.ema20)}</td></tr><tr><td>EMA 50</td><td>${fmt(x.ema50)}</td></tr><tr><td>EMA 200</td><td>${fmt(x.ema200)}</td></tr><tr><td>Supertrend</td><td>${fmt(x.band)}</td></tr><tr><td>ATR (10)</td><td>${fmt(x.atr)}</td></tr><tr><td>ADX (14)</td><td>${fmt(x.adx,1)}</td></tr>`;
+ text('chartMeta',`${calcBars.length} 根已收盤 K 線 · ${new Date().toLocaleTimeString()}`)}
+function backtest(){const bars=calcBars,fee=.0004,slip=.0002;let equity=1,peak=1,maxDD=0,position=null,results=[];
+ for(let i=40;i<bars.length-1;i++){if(position){const b=bars[i];let exit=null,why='';if(position.side===1){if(b.low<=position.stop){exit=position.stop;why='SL'}else if(b.high>=position.tp){exit=position.tp;why='TP'}}else{if(b.high>=position.stop){exit=position.stop;why='SL'}else if(b.low<=position.tp){exit=position.tp;why='TP'}}
+ if(exit!==null){const raw=position.side===1?exit/position.entry-1:position.entry/exit-1,net=raw-2*fee-2*slip;equity*=1+net;peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/peak);results.push({...position,exit,net,why,timeExit:b.time});position=null;}}
+ if(!position){const sig=signalList.find(s=>s.index===i);if(sig){const entry=bars[i+1].open*(1+sig.side*slip),risk=Math.abs(entry-sig.stop);if(risk>0){const stop=sig.stop,tp=entry+sig.side*2*risk;position={side:sig.side,entry,stop,tp,risk,time:sig.time,score:sig.score}}}}
+ }
+ const wins=results.filter(x=>x.net>0).length,wr=results.length?100*wins/results.length:0,net=(equity-1)*100;
+ $('backtestMetrics').innerHTML=[['歷史勝率',fmt(wr,1)+'%'],['淨報酬',fmt(net,2)+'%'],['交易筆數',results.length],['最大回撤',fmt(maxDD*100,2)+'%']].map(([a,b])=>`<div class="metric"><span class="k">${a}</span><strong>${b}</strong></div>`).join('');
+ $('trades').innerHTML=results.slice(-12).reverse().map(t=>`<tr><td>${new Date(t.time).toLocaleString()}</td><td class="${t.side===1?'red':'teal'}">${t.side===1?'LONG':'SHORT'}</td><td>${fmt(t.entry)}</td><td>${fmt(t.exit)}</td><td class="${t.net>=0?'red':'teal'}">${t.why} ${fmt(t.net*100,2)}%</td><td>${fmt((t.net/(t.risk/t.entry))*100,2)}</td></tr>`).join('')||'<tr><td colspan="6">目前樣本沒有完成的交易</td></tr>'}
+async function fetchKlines(symbol,interval,limit){const raw=await api('/fapi/v1/klines',{symbol,interval,limit});const now=Date.now();return raw.map(a=>({time:+a[0],closeTime:+a[6],open:+a[1],high:+a[2],low:+a[3],close:+a[4],volume:+a[5]})).filter(x=>x.closeTime<now-500)}
+async function loadAll(){if(busy)return;busy=true;$('load').disabled=true;try{const symbol=$('symbol').value,interval=$('interval').value,limit=$('limit').value,mult=+$('mult').value;
+ const [base,k15,k1h]=await Promise.all([fetchKlines(symbol,interval,limit),fetchKlines(symbol,'15m',Math.max(300,Math.min(1000,+limit))),fetchKlines(symbol,'1h',Math.max(300,Math.min(1000,+limit)))]);
+ closedBars=base;calcBars=calculate(base,mult);mtf15=calculate(k15,mult);mtf1h=calculate(k1h,mult);
+ signalList=makeSignals(calcBars,mtf15,mtf1h,intervalMs[interval]);render();updateScanner();backtest();$('connection').textContent='Binance 公開行情已連線';$('led').className='led ok';
+ }catch(e){console.error(e);$('connection').textContent='行情連線失敗：'+e.message;$('led').className='led bad';$('signalBox').innerHTML='<b>行情讀取失敗</b><br><span class="small">'+e.message+'。請稍後重新整理，或確認網路可連線 Binance。</span>'}finally{busy=false;$('load').disabled=false}}
+async function loadMarket(){try{const symbol=$('symbol').value;const [premium,oi,oiHist,ticker]=await Promise.all([api('/fapi/v1/premiumIndex',{symbol}),api('/fapi/v1/openInterest',{symbol}),api('/futures/data/openInterestHist',{symbol,period:'15m',limit:2}).catch(()=>[]),api('/fapi/v1/ticker/price',{symbol})]);const mark=Number(premium.markPrice),last=Number(ticker.price),oiN=Number(oi.openInterest),hist=Array.isArray(oiHist)?oiHist:[];text('price',fmt(last));text('change',`標記價格 ${fmt(mark)} USDT`);text('funding',fmt(Number(premium.lastFundingRate)*100,4)+'%');text('fundingNote',Number(premium.lastFundingRate)>0?'多方支付空方':'空方支付多方');text('mark',fmt(mark));text('oi',compact(oiN));text('oiValue','$'+compact(oiN*mark));const delta=hist.length>1?(Number(hist.at(-1).sumOpenInterestValue)/Number(hist[0].sumOpenInterestValue)-1)*100:null;text('oiChange',delta===null?'資料不足':(delta>=0?'+':'')+fmt(delta,2)+'%');lastMarket={mark,last};}catch(e){console.warn('market refresh',e)}}
+function schedule(){if(refreshTimer)clearInterval(refreshTimer);const sec=+$('refresh').value;refreshTimer=setInterval(loadMarket,sec*1000);if(dataTimer)clearInterval(dataTimer);dataTimer=setInterval(loadAll,15000);if(marketTimer)clearInterval(marketTimer);marketTimer=setInterval(loadMarket,30000)}
+$('load').addEventListener('click',async()=>{await loadAll();await loadMarket()});$('backtest').addEventListener('click',backtest);['symbol','interval','limit','mult'].forEach(id=>$(id).addEventListener('change',async()=>{await loadAll();await loadMarket()}));$('refresh').addEventListener('change',schedule);
+loadAll().then(loadMarket);schedule();
+</script>
+</body>
+</html>
